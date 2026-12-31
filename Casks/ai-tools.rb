@@ -1,6 +1,6 @@
 cask "ai-tools" do
-  version "1.3.33"
-  sha256 "69a0be672805dbb75ef0956a21ff9e340fc032f233e67bfa1fc3f87b72a6ea40"
+  version "1.3.34"
+  sha256 "e8ad16cb8bc65cabf3bb027cff108fe8ef4e853f476b5740bea5a17dfaaa8d4b"
 
   url "https://github.com/Peter-sss/ai-tools/releases/download/v#{version}/ai-tools_#{version}_universal.dmg",
       verified: "github.com/Peter-sss/ai-tools/"
