@@ -8,6 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [1.3.34] - 2026-12-31
+
+### Fixed
+
+- **Chrome sign-in falls back to the desktop token when the web token is invalid**: When an account shows the web mark in red and the desktop mark in green, opening the Cursor Dashboard now uses the desktop token instead of landing on the sign-in page.
+
 ## [1.3.33] - 2026-11-23
 
 ### Fixed

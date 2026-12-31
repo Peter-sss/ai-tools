@@ -2131,6 +2131,12 @@ fn desktop_session_token(account: &CursorAccount) -> Option<&str> {
 }
 
 fn chrome_dashboard_token(account: &CursorAccount) -> Option<(&str, &'static str)> {
+    // 徽章「网」红「桌」绿：网页 token 已失效，直接用桌面 token。
+    if !account.web_token_valid && account.desktop_token_valid {
+        if let Some(desktop) = desktop_session_token(account) {
+            return Some((desktop, "桌面"));
+        }
+    }
     if let Some(web) = web_token_for_exchange(account) {
         Some((web, "网页"))
     } else if let Some(desktop) = desktop_session_token(account) {
@@ -5121,6 +5127,18 @@ mod tests {
         let web = sample_jwt_with_type("auth0|user_01ABCDEFGHIJKLMNOPQRSTUV", "web");
         let mut account = sample_account(&session);
         account.web_access_token = Some(web.clone());
+        assert_eq!(
+            chrome_dashboard_token(&account),
+            Some((web.as_str(), "网页"))
+        );
+
+        account.desktop_token_valid = true;
+        assert_eq!(
+            chrome_dashboard_token(&account),
+            Some((session.as_str(), "桌面"))
+        );
+
+        account.web_token_valid = true;
         assert_eq!(
             chrome_dashboard_token(&account),
             Some((web.as_str(), "网页"))
